@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-vut
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.vutmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-vut")
+  (:iri-base "https://itonami.cloud/ns/vut-market-entry-compliance#")
+
+  (class :vut-market-entry-compliance/ProcurementTender
+    (:extends [:kotoba/Resource])
+    (:implements [:vut-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :vut-market-entry-compliance/tenderId)
+    (:required [:vut-market-entry-compliance/tenderId :vut-market-entry-compliance/tenderTitle :vut-market-entry-compliance/estimatedValueVt :vut-market-entry-compliance/thresholdExceeded :vut-market-entry-compliance/routingTrack :vut-market-entry-compliance/publicationDate :vut-market-entry-compliance/closingDate :vut-market-entry-compliance/provisionId])
+    (:invariant "A ProcurementTender with estimatedValueVt > 10000000.0 must have routingTrack set to BOARD; a tender with estimatedValueVt <= 10000000.0 mus")
+    (:meaning "governor"))
+
+  (class :vut-market-entry-compliance/CompanyRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:vut-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :vut-market-entry-compliance/registrationId)
+    (:required [:vut-market-entry-compliance/registrationId :vut-market-entry-compliance/entityName :vut-market-entry-compliance/registrationType :vut-market-entry-compliance/incorporationDate :vut-market-entry-compliance/isActive :vut-market-entry-compliance/registeredCapitalVt :vut-market-entry-compliance/tenderId :vut-market-entry-compliance/fiacId])
+    (:invariant "A CompanyRegistration with registrationType INTERNATIONAL must not have a linked TaxClearanceCertificate with isCleared false, as offshore e")
+    (:meaning "validator"))
+
+  (class :vut-market-entry-compliance/ForeignInvestmentApproval
+    (:extends [:kotoba/Resource])
+    (:implements [:vut-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :vut-market-entry-compliance/fiacId)
+    (:required [:vut-market-entry-compliance/fiacId :vut-market-entry-compliance/investorName :vut-market-entry-compliance/investorCountry :vut-market-entry-compliance/investmentSector :vut-market-entry-compliance/investmentValueVt :vut-market-entry-compliance/approvalDate :vut-market-entry-compliance/expiryDate])
+    (:invariant "A BusinessLicence whose renewalDate is before the current timestamp must have isActive set to false and must block any linked CompanyRegistr")
+    (:meaning "invariant"))
+
+  (class :vut-market-entry-compliance/TaxClearanceCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:vut-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :vut-market-entry-compliance/certificateId)
+    (:required [:vut-market-entry-compliance/certificateId :vut-market-entry-compliance/taxpayerId :vut-market-entry-compliance/taxPeriod :vut-market-entry-compliance/outstandingBalanceVt :vut-market-entry-compliance/isCleared :vut-market-entry-compliance/issuedDate :vut-market-entry-compliance/registrationId])
+    (:invariant "A ForeignInvestmentApproval must have expiryDate after approvalDate, and any linked CompanyRegistration must not be active if the associated")
+    (:meaning "validator"))
+
+  (class :vut-market-entry-compliance/BusinessLicence
+    (:extends [:kotoba/Resource])
+    (:implements [:vut-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :vut-market-entry-compliance/licenceId)
+    (:required [:vut-market-entry-compliance/licenceId :vut-market-entry-compliance/licenceClass :vut-market-entry-compliance/businessActivity :vut-market-entry-compliance/annualFeeVt :vut-market-entry-compliance/issueDate :vut-market-entry-compliance/renewalDate :vut-market-entry-compliance/registrationId])
+    (:invariant "A StatuteProvision with isAmended false must not have its provisionText modified after catalogue; amendments require creation of a new provi")
+    (:meaning "governor"))
+
+  (class :vut-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:vut-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :vut-market-entry-compliance/provisionId)
+    (:required [:vut-market-entry-compliance/provisionId :vut-market-entry-compliance/actName :vut-market-entry-compliance/chapterNumber :vut-market-entry-compliance/sectionReference :vut-market-entry-compliance/provisionText :vut-market-entry-compliance/isAmended])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A discrete statutory provision from Vanuatu legislation catalogued in the statute facts module, used as a governance reference for compliance rules."))
+
+  (relation :vut-market-entry-compliance/tenderRequiresRegistration
+    (:from :vut-market-entry-compliance/ProcurementTender)
+    (:to :vut-market-entry-compliance/CompanyRegistration)
+    (:foreign-key :vut-market-entry-compliance/tenderId))
+
+  (relation :vut-market-entry-compliance/registrationRequiresTaxClearance
+    (:from :vut-market-entry-compliance/CompanyRegistration)
+    (:to :vut-market-entry-compliance/TaxClearanceCertificate)
+    (:foreign-key :vut-market-entry-compliance/registrationId))
+
+  (relation :vut-market-entry-compliance/registrationRequiresLicence
+    (:from :vut-market-entry-compliance/CompanyRegistration)
+    (:to :vut-market-entry-compliance/BusinessLicence)
+    (:foreign-key :vut-market-entry-compliance/registrationId))
+
+  (relation :vut-market-entry-compliance/foreignInvestmentRequiresRegistration
+    (:from :vut-market-entry-compliance/ForeignInvestmentApproval)
+    (:to :vut-market-entry-compliance/CompanyRegistration)
+    (:foreign-key :vut-market-entry-compliance/fiacId))
+
+  (relation :vut-market-entry-compliance/statuteGovernsTender
+    (:from :vut-market-entry-compliance/StatuteProvision)
+    (:to :vut-market-entry-compliance/ProcurementTender)
+    (:foreign-key :vut-market-entry-compliance/provisionId))
+
+  (action :vut-market-entry-compliance/evaluate-tender-threshold
+    (:target :vut-market-entry-compliance/ProcurementTender)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates whether a procurement tender's estimated value exceeds the VT 10,000,000 threshold and sets the routing track accordingly (DIRECT vs BOARD) per s.3(4) and s.3(2)/s.11A(1)"))
+
+  (action :vut-market-entry-compliance/register-company-entity
+    (:target :vut-market-entry-compliance/CompanyRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a company registration record on the VFSC dual-role registry platform, validating registration type against Companies Act No. 25 of 2012 or International Compani"))
+
+  (action :vut-market-entry-compliance/issue-fiac-certificate
+    (:target :vut-market-entry-compliance/ForeignInvestmentApproval)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a Foreign Investment Approval Certificate under the Foreign Investment Act, 2019 (Act No. 25 of 2019), validating investor eligibility and sector restrictions."))
+
+  (action :vut-market-entry-compliance/grant-tax-clearance
+    (:target :vut-market-entry-compliance/TaxClearanceCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a tax clearance certificate under Tax Administration Act No. 37 of 2018 (s.51) after verifying outstanding balances and filing compliance."))
+
+  (action :vut-market-entry-compliance/renew-business-licence
+    (:target :vut-market-entry-compliance/BusinessLicence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Renews an existing business licence under the Business Licence Act [CAP 249] 2006, recalculating the annual fee and updating the renewal date."))
+
+  (action :vut-market-entry-compliance/catalogue-statute-provision
+    (:target :vut-market-entry-compliance/StatuteProvision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds or updates a discrete statutory provision in the statute facts catalogue, linking it to its parent Act and chapter for governance reference."))
+
+)
