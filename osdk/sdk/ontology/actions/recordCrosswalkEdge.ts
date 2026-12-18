@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace issueFiacCertificate {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvalDate: {
-      displayName: 'ApprovalDate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,44 +47,38 @@ export namespace issueFiacCertificate {
       nullable: false;
       type: 'string';
     };
-    expiryDate: {
-      displayName: 'ExpiryDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    fiacId: {
-      displayName: 'FiacId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    investmentSector: {
-      displayName: 'InvestmentSector';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    investmentValueVt: {
-      displayName: 'InvestmentValueVt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    investorCountry: {
-      displayName: 'InvestorCountry';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    investorName: {
-      displayName: 'InvestorName';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace issueFiacCertificate {
   };
 
   /**
-   * Issues a Foreign Investment Approval Certificate under the Foreign Investment Act, 2019 (Act No. 25 of 2019), validating investor eligibility and sector restrictions.
+   * Record a verified crosswalk edge from ISO3166-VUT.
    */
   export interface Params {
-    readonly approvalDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiryDate?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly fiacId: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly investmentSector: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly investmentValueVt?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly investorCountry: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly investorName: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace issueFiacCertificate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issues a Foreign Investment Approval Certificate under the Foreign Investment Act, 2019 (Act No. 25 of 2019), validating investor eligibility and sector restrictions.
+     * Record a verified crosswalk edge from ISO3166-VUT.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: issueFiacCertificate.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<issueFiacCertificate.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Issues a Foreign Investment Approval Certificate under the Foreign Investment Act, 2019 (Act No. 25 of 2019), validating investor eligibility and sector restrictions.
+ * Record a verified crosswalk edge from ISO3166-VUT.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [approvalDate]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [expiryDate]
- * @param {ActionParam.PrimitiveType<"string">} fiacId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} investmentSector
- * @param {ActionParam.PrimitiveType<"double">} [investmentValueVt]
- * @param {ActionParam.PrimitiveType<"string">} investorCountry
- * @param {ActionParam.PrimitiveType<"string">} investorName
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface issueFiacCertificate extends ActionDefinition<issueFiacCertificate.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'issueFiacCertificate';
-    description: 'Issues a Foreign Investment Approval Certificate under the Foreign Investment Act, 2019 (Act No. 25 of 2019), validating investor eligibility and sector restrictions.';
-    displayName: 'Issue FIAC Certificate';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-VUT.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ForeignInvestmentApproval: {
+      Iso3166VutCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: issueFiacCertificate.ParamsDefinition;
-    rid: 'ri.action.issue-fiac-certificate';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'issue-fiac-certificate';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: issueFiacCertificate.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'issueFiacCertificate';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'issue-fiac-certificate';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const issueFiacCertificate: issueFiacCertificate = {
-  apiName: 'issueFiacCertificate',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'issue-fiac-certificate',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
