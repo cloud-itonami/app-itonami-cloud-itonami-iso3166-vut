@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompanyRegistration } from './CompanyRegistration.js';
+import type { Iso3166VutSchemeEntry } from './Iso3166VutSchemeEntry.js';
+import type { Iso3166VutCrosswalkEdge } from './Iso3166VutCrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BusinessLicence {
+export namespace Iso3166VutConceptNode {
   export type PropertyKeys =
-    | 'annualFeeVt'
-    | 'businessActivity'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issueDate'
-    | 'licenceClass'
-    | 'licenceId'
-    | 'registrationId'
-    | 'renewalDate'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly licenceRecord: $SingleLinkAccessor<CompanyRegistration>;
+    readonly crosswalkEdges: Iso3166VutCrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166VutSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnualFeeVt'
+     *   display name: 'CanonicalLabel'
      */
-    readonly annualFeeVt: $PropType['double'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BusinessActivity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly businessActivity: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +91,33 @@ export namespace BusinessLicence {
     /**
      *   property status: active
      *
-     *   display name: 'IssueDate'
+     *   display name: 'HierarchyDepth'
      */
-    readonly issueDate: $PropType['timestamp'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenceClass'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly licenceClass: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenceId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly licenceId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenewalDate'
+     *   display name: 'SchemeEntryId'
      */
-    readonly renewalDate: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace BusinessLicence {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BusinessLicence, BusinessLicence.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166VutConceptNode, Iso3166VutConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BusinessLicence.Props = keyof BusinessLicence.Props,
-  > = $Osdk.Instance<BusinessLicence, OPTIONS, K>;
+    K extends keyof Iso3166VutConceptNode.Props = keyof Iso3166VutConceptNode.Props,
+  > = $Osdk.Instance<Iso3166VutConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BusinessLicence.Props = keyof BusinessLicence.Props,
+    K extends keyof Iso3166VutConceptNode.Props = keyof Iso3166VutConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BusinessLicence extends $ObjectTypeDefinition {
+export interface Iso3166VutConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BusinessLicence';
-  primaryKeyApiName: 'licenceId';
+  apiName: 'Iso3166VutConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BusinessLicence.ObjectSet;
-    props: BusinessLicence.Props;
-    linksType: BusinessLicence.Links;
-    strictProps: BusinessLicence.StrictProps;
-    requiredProps: 'licenceId';
-    apiName: 'BusinessLicence';
-    description: 'A business licence issued under the Business Licence Act [CAP 249] 2006 by the Department of Customs and Inland Revenue.';
-    displayName: 'Business Licence';
+    objectSet: Iso3166VutConceptNode.ObjectSet;
+    props: Iso3166VutConceptNode.Props;
+    linksType: Iso3166VutConceptNode.Links;
+    strictProps: Iso3166VutConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Iso3166VutConceptNode';
+    description: 'Deterministic classification node implementing oac.KuniChiikiBunrui.';
+    displayName: 'ISO3166-VUT Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +169,43 @@ export interface BusinessLicence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      licenceRecord: $ObjectMetadata.Link<CompanyRegistration, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Iso3166VutCrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166VutSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'licenceId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnnualFeeVt'
+       *   display name: 'CanonicalLabel'
        */
-      annualFeeVt: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BusinessActivity'
+       *   display name: 'CanonicalTargetId'
        */
-      businessActivity: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +233,33 @@ export interface BusinessLicence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssueDate'
+       *   display name: 'HierarchyDepth'
        */
-      issueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenceClass'
+       *   display name: 'OntologyVerificationState'
        */
-      licenceClass: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenceId'
+       *   display name: 'ParentConceptCode'
        */
-      licenceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenewalDate'
+       *   display name: 'SchemeEntryId'
        */
-      renewalDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface BusinessLicence extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BusinessLicence';
+    rid: 'ri.Iso3166VutConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'licenceId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BusinessLicence = {
+export const Iso3166VutConceptNode = {
   type: 'object',
-  apiName: 'BusinessLicence',
+  apiName: 'Iso3166VutConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'licenceId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BusinessLicence',
+    rid: 'ri.Iso3166VutConceptNode',
   },
-} satisfies BusinessLicence & { internalDoNotUseMetadata: { rid: string } } as BusinessLicence;
+} satisfies Iso3166VutConceptNode & { internalDoNotUseMetadata: { rid: string } } as Iso3166VutConceptNode;

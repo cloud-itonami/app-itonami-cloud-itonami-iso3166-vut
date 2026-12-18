@@ -1,6 +1,6 @@
-export { BusinessLicence } from './objects/BusinessLicence.js';
-export { CompanyRegistration } from './objects/CompanyRegistration.js';
-export { ForeignInvestmentApproval } from './objects/ForeignInvestmentApproval.js';
-export { ProcurementTender } from './objects/ProcurementTender.js';
-export { StatuteProvision } from './objects/StatuteProvision.js';
-export { TaxClearanceCertificate } from './objects/TaxClearanceCertificate.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166VutConceptNode } from './objects/Iso3166VutConceptNode.js';
+export { Iso3166VutCrosswalkEdge } from './objects/Iso3166VutCrosswalkEdge.js';
+export { Iso3166VutReceipt } from './objects/Iso3166VutReceipt.js';
+export { Iso3166VutSchemeEntry } from './objects/Iso3166VutSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

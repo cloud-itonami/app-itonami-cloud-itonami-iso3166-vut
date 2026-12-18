@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompanyRegistration } from './CompanyRegistration.js';
-import type { StatuteProvision } from './StatuteProvision.js';
+import type { Iso3166VutConceptNode } from './Iso3166VutConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,35 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcurementTender {
+export namespace Iso3166VutCrosswalkEdge {
   export type PropertyKeys =
-    | 'closingDate'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'estimatedValueVt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'provisionId'
-    | 'publicationDate'
-    | 'routingTrack'
-    | 'tenderId'
-    | 'tenderTitle'
-    | 'thresholdExceeded'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tenderRecord: $SingleLinkAccessor<StatuteProvision>;
-    readonly tenderRecords: CompanyRegistration.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166VutConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClosingDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly closingDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +58,15 @@ export namespace ProcurementTender {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedValueVt'
+     *   display name: 'EgressPermitted'
      */
-    readonly estimatedValueVt: $PropType['double'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -78,39 +82,33 @@ export namespace ProcurementTender {
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionId'
+     *   display name: 'MappingRelation'
      */
-    readonly provisionId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoutingTrack'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routingTrack: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TenderId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly tenderId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TenderTitle'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly tenderTitle: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ThresholdExceeded'
-     */
-    readonly thresholdExceeded: $PropType['boolean'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +124,35 @@ export namespace ProcurementTender {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcurementTender, ProcurementTender.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166VutCrosswalkEdge, Iso3166VutCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementTender.Props = keyof ProcurementTender.Props,
-  > = $Osdk.Instance<ProcurementTender, OPTIONS, K>;
+    K extends keyof Iso3166VutCrosswalkEdge.Props = keyof Iso3166VutCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166VutCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementTender.Props = keyof ProcurementTender.Props,
+    K extends keyof Iso3166VutCrosswalkEdge.Props = keyof Iso3166VutCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcurementTender extends $ObjectTypeDefinition {
+export interface Iso3166VutCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcurementTender';
-  primaryKeyApiName: 'tenderId';
+  apiName: 'Iso3166VutCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcurementTender.ObjectSet;
-    props: ProcurementTender.Props;
-    linksType: ProcurementTender.Links;
-    strictProps: ProcurementTender.StrictProps;
-    requiredProps: 'tenderId';
-    apiName: 'ProcurementTender';
-    description: 'A public-sector procurement tender tracked under the Government Contracts and Tenders Act [CAP. 245], with value-threshold routing between Director-General direct track and Board t';
-    displayName: 'Procurement Tender';
+    objectSet: Iso3166VutCrosswalkEdge.ObjectSet;
+    props: Iso3166VutCrosswalkEdge.Props;
+    linksType: Iso3166VutCrosswalkEdge.Links;
+    strictProps: Iso3166VutCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166VutCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-VUT concepts to external registries.';
+    displayName: 'ISO3166-VUT Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,25 +160,30 @@ export interface ProcurementTender extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tenderRecord: $ObjectMetadata.Link<StatuteProvision, false>;
-      tenderRecords: $ObjectMetadata.Link<CompanyRegistration, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166VutConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'tenderId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClosingDate'
+       *   display name: 'CanonicalTargetId'
        */
-      closingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +193,15 @@ export interface ProcurementTender extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedValueVt'
+       *   display name: 'EgressPermitted'
        */
-      estimatedValueVt: $PropertyDef<'double', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +217,33 @@ export interface ProcurementTender extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionId'
+       *   display name: 'MappingRelation'
        */
-      provisionId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoutingTrack'
+       *   display name: 'RepositoryAnchorId'
        */
-      routingTrack: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TenderId'
+       *   display name: 'TargetConceptCode'
        */
-      tenderId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TenderTitle'
+       *   display name: 'TargetSchemeCode'
        */
-      tenderTitle: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ThresholdExceeded'
-       */
-      thresholdExceeded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +257,21 @@ export interface ProcurementTender extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcurementTender';
+    rid: 'ri.Iso3166VutCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'tenderId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcurementTender = {
+export const Iso3166VutCrosswalkEdge = {
   type: 'object',
-  apiName: 'ProcurementTender',
+  apiName: 'Iso3166VutCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'tenderId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcurementTender',
+    rid: 'ri.Iso3166VutCrosswalkEdge',
   },
-} satisfies ProcurementTender & { internalDoNotUseMetadata: { rid: string } } as ProcurementTender;
+} satisfies Iso3166VutCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166VutCrosswalkEdge;
